@@ -9,16 +9,20 @@
 <body>
     <div id="app">
         <div class="nav-bar"></div>
+        <!-- product start -->
         <div class="product-display">
-            <div class="product-container">
+            <div v-for="product in products" class="product-container">
                 <div class="product-image">
-                    <img :src="image" alt="">
+                        <img :src="product.image" alt="">
                 </div>
                 <div class="product-info">
-                    <h1 class="product-title">{{ product }}</h1>
-                    <p>{{description}}</p>
-
-                    <a :href="url">More</a>
+                    <h1 class="product-title">{{ product.name }}</h1>
+                    <p>{{ product.description }}</p>
+                    <p v-if="product.stock > 20">In Stock</p>
+                    <p v-else-if="product.stock < 20 && product.stock >0">almost In Stock</p>
+                    <p v-else>Out of Stock</p>  
+                    <p v-if="product.onSale">On Sale</p>       
+                    <a :href="product.url">More</a>
                 </div>
             </div>
         </div>

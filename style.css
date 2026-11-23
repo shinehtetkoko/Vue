@@ -15,92 +15,122 @@ body{
     background:linear-gradient(135deg,#42b883,#35495e);
 }
 
-/* PRODUCT SECTION */
+/* Product Section */
 .product-display{
-    padding:40px 20px;
+    max-width:1200px;
+    margin:40px auto;
+    padding:0 20px;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
 }
 
+/* Card */
 .product-container{
-    max-width:1100px;
-    margin:auto;
-    display:flex;
-    gap:40px;
-    align-items:center;
     background:#fff;
-    border-radius:20px;
+    border-radius:18px;
     overflow:hidden;
-    box-shadow:0 10px 30px rgba(0,0,0,.1);
-    padding:30px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    transition:.3s;
 }
 
-/* IMAGE */
+.product-container:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 30px rgba(0,0,0,.15);
+}
+
+/* Image */
 .product-image{
-    flex:1;
-    display:flex;
-    justify-content:center;
-    align-items:center;
+    height:230px;
+    background:#f3f4f6;
 }
 
 .product-image img{
     width:100%;
-    max-width:500px;
-    border-radius:15px;
+    height:100%;
     object-fit:cover;
-    transition:.3s;
 }
 
-.product-image img:hover{
-    transform:scale(1.03);
-}
-
-/* INFO */
+/* Info */
 .product-info{
-    flex:1;
+    padding:20px;
 }
 
 .product-title{
-    font-size:2.5rem;
+    font-size:1.7rem;
     color:#2c3e50;
-    margin-bottom:15px;
+    margin-bottom:12px;
 }
 
 .product-info p{
     color:#666;
-    line-height:1.8;
-    margin-bottom:25px;
+    line-height:1.6;
+    margin-bottom:10px;
 }
 
-/* BUTTON */
+/* Status */
+.in-stock{
+    color:#16a34a;
+    font-weight:600;
+}
+
+.low-stock{
+    color:#f59e0b;
+    font-weight:600;
+}
+
+.out-stock{
+    color:#dc2626;
+    font-weight:600;
+}
+
+.sale{
+    display:inline-block;
+    margin-top:8px;
+    margin-bottom:15px;
+
+    background:#dc2626;
+    color:white;
+
+    padding:5px 12px;
+    border-radius:20px;
+
+    font-size:.85rem;
+    font-weight:bold;
+}
+
+/* Button */
 .product-info a{
     display:inline-block;
+
     text-decoration:none;
-    padding:12px 28px;
     background:#42b883;
     color:white;
+
+    padding:12px 20px;
     border-radius:8px;
-    font-weight:600;
+
     transition:.3s;
 }
 
 .product-info a:hover{
     background:#36966d;
-    transform:translateY(-2px);
 }
 
-/* RESPONSIVE */
-@media (max-width: 768px){
+/* Mobile */
+@media(max-width:768px){
 
-    .product-container{
-        flex-direction:column;
-        text-align:center;
-        padding:20px;
+    .product-display{
+        grid-template-columns:1fr;
     }
 
     .product-title{
-        font-size:2rem;
+        font-size:1.4rem;
     }
 
-    .product-image img{
-        max-width:100%;
+    .product-image{
+        height:200px;
     }
 }
