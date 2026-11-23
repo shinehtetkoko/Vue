@@ -119,6 +119,23 @@ body{
     background:#36966d;
 }
 
+.product-button{
+    display:inline-block;
+
+    text-decoration:none;
+    background:#42b883;
+    color:white;
+
+    padding:12px 20px;
+    border-radius:8px;
+
+    transition:.3s;
+}
+
+.product-button:hover{
+    background:#36966d;
+}
+
 /* Mobile */
 @media(max-width:768px){
 
