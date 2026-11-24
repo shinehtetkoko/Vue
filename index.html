@@ -18,9 +18,7 @@
                 <div class="product-info">
                     <h1 class="product-title">{{ product.name }}</h1>
                     <p>{{ product.description }}</p>
-                    <p v-if="product.stock > 20">In Stock : {{product.stock}}</p>
-                    <p v-else-if="product.stock <= 20 && product.stock > 0">almost In Stock: {{product.stock}}</p>
-                    <p v-else>Out of Stock : {{product.stock}}</p>  
+                    <p>{{ stockStatus[index] }}</p> 
                     <p v-if="product.onSale">On Sale</p>
                     <p>
                         <span v-for="variant in product.variants" :key="variant.id" 

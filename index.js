@@ -63,4 +63,20 @@ createApp({
             : this.products[productId].stock - 1;       
         }
     },
+    computed:{
+        stockStatus(){
+            return this.products.map(product => {
+                const stock = product.stock;
+
+                switch (true) {
+                    case stock > 20:
+                        return `In Stock: ${stock}`;
+                    case stock > 0:
+                        return `Almost In Stock: ${stock}`;
+                    default:
+                        return `Out of Stock: ${stock}`;
+                }
+        });
+        },
+    }
 }).mount('#app');
