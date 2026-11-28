@@ -11,32 +11,26 @@
         <div class="nav-bar"></div>
         <!-- product start -->
         <div class="product-display">
-            <div v-for="(product,index) in products" class="product-container">
-                <div class="product-image">
-                    <img :src="product.image" alt="">
-                </div>
-                <div class="product-info">
-                    <h1 class="product-title">{{ product.name }}</h1>
-                    <p>{{ product.description }}</p>
-                    <p>{{ stockStatus[index] }}</p> 
-                    <p v-if="product.onSale">On Sale</p>
-                    <p>
-                        <span v-for="variant in product.variants" :key="variant.id" 
-                            @mouseover="updateImage(variant.image, index)"
-                            @mouseout="updateImage(product.originalImage,index)">
-                            {{variant.name}} &nbsp;&nbsp;
-                        </span>
-                    </p>       
-                    <a :href="product.url">More</a>
-                </div>
-                <div>
-                    <button class="product-button" @click="increment(index)">Increase</button>
-                    <button class="product-button" @click="decrement(index)">Decrease</button>
-                </div>
+            <product-display
+                v-for="(product,index) in products"
+                :key="product.name"
+                :product="product"
+                :index="index"
+                :stock-status="stockStatus[index]"
+                @add-cart="addToCart"
+                @remove-cart="removeFromCart">
+            </product-display>
+            
+            <div class="cart-section">  
+                <buy-product-list
+                    :items="buyProductList">
+                </buy-product-list>
             </div>
         </div>
     </div>
 </body>
 <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<script src="component/buyProdcutList.js"></script>
+<script src="component/productDisplay.js"></script>
 <script src="index.js"></script>
 </html>

@@ -44,30 +44,17 @@ let productData = [
             }
         ];
 
-createApp({
+const app = createApp({
     data() {
         return {
-                products: productData
-            }
-        },
-    methods:{
-        updateImage(variantImage, productId){
-            this.products[productId]['image'] = variantImage;
-        },
-        increment(productId){
-            this.products[productId].stock ++;
-        },
-        decrement(productId){
-            this.products[productId].stock = this.products[productId].stock < 1
-            ? 0 
-            : this.products[productId].stock - 1;       
+            products: productData,
+            buyProductList :[]
         }
     },
-    computed:{
-        stockStatus(){
+    computed: {
+        stockStatus() {
             return this.products.map(product => {
                 const stock = product.stock;
-
                 switch (true) {
                     case stock > 20:
                         return `In Stock: ${stock}`;
@@ -76,7 +63,42 @@ createApp({
                     default:
                         return `Out of Stock: ${stock}`;
                 }
-        });
+            });
+        }
+    },
+    methods: {
+        addToCart(product) {
+            const existingProduct = this.buyProductList.find(item => item.name === product.name);
+            
+            if (existingProduct) {
+                existingProduct.quantity++;
+            }
+            else {
+                this.buyProductList.push({
+                    name: product.name,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
         },
+        removeFromCart(product) {
+            const existingProduct = this.buyProductList.find(item => item.name === product.name);
+            if (!existingProduct) {
+                return;
+            }
+
+            existingProduct.quantity--;
+            if (existingProduct.quantity <= 0) {
+                const index = this.buyProductList.findIndex(item => item.name === product.name);
+                if (index !== -1) {
+                    this.buyProductList.splice(index, 1);
+                }
+            }
+        }
     }
-}).mount('#app');
+});
+
+app.component('product-display', ProductDisplay);
+app.component('buy-product-list', BuyProductList);
+
+app.mount('#app');
